@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="robots" content="noindex">
+<title>Página no encontrada | KROM DIGITAL</title>
+
+<!-- Rutas absolutas: esta página se muestra en cualquier URL inexistente -->
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --red:#ff1e1e;
+  --line:rgba(255,46,46,.2);
+  --display:'Unbounded','Poppins',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  font-family:'Poppins',system-ui,sans-serif;
+  background:var(--bg);
+  color:#fff;
+  line-height:1.6;
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  overflow-x:hidden;
+  position:relative;
+  isolation:isolate;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,30,30,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,30,30,.08) 1px, transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 10%, transparent 65%);
+          mask-image:radial-gradient(ellipse at center, #000 10%, transparent 65%);
+}
+body::after{
+  content:"";position:fixed;left:50%;bottom:-160px;z-index:-1;
+  width:560px;height:320px;translate:-50% 0;
+  background:radial-gradient(circle, rgba(255,20,20,.35), transparent 70%);
+  filter:blur(80px);
+}
+
+main{
+  width:100%;
+  max-width:560px;
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+}
+.logo{width:64px;height:auto;margin-bottom:28px}
+
+/* El 404 es lo único que se mueve: un corte de glitch cada pocos segundos */
+.code{
+  position:relative;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(5.5rem,26vw,10rem);
+  line-height:1;
+  letter-spacing:-.04em;
+  color:transparent;
+  -webkit-text-stroke:2px rgba(255,255,255,.35);
+  user-select:none;
+}
+.code::before,.code::after{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  color:var(--red);
+  -webkit-text-stroke:0;
+  opacity:0;
+}
+.code::before{clip-path:inset(18% 0 58% 0);animation:glitchA 5s steps(1) infinite}
+.code::after{clip-path:inset(62% 0 12% 0);animation:glitchB 5s steps(1) infinite}
+@keyframes glitchA{
+  0%,92%,100%{opacity:0;transform:translateX(0)}
+  93%{opacity:1;transform:translateX(-8px)}
+  95%{opacity:1;transform:translateX(6px)}
+  97%{opacity:0}
+}
+@keyframes glitchB{
+  0%,93%,100%{opacity:0;transform:translateX(0)}
+  94%{opacity:1;transform:translateX(9px)}
+  96%{opacity:1;transform:translateX(-5px)}
+  98%{opacity:0}
+}
+
+h1{
+  font-family:var(--display);
+  font-size:clamp(1.3rem,5vw,1.8rem);
+  line-height:1.25;
+  font-weight:600;
+  margin-top:20px;
+  text-wrap:balance;
+}
+p{margin-top:12px;opacity:.75;max-width:40ch;text-wrap:balance}
+
+.path{
+  margin-top:18px;
+  max-width:100%;
+  padding:8px 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(12,12,12,.8);
+  font-size:.85rem;
+  opacity:.9;
+  overflow-wrap:anywhere;
+}
+.path[hidden]{display:none}
+
+.actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.btn-main,.btn-outline{
+  display:inline-flex;align-items:center;
+  padding:14px 30px;border-radius:40px;
+  font:inherit;font-size:16px;text-decoration:none;
+}
+.btn-main{
+  background:var(--red);color:#fff;font-weight:600;
+  transition:box-shadow .3s;
+}
+.btn-main:hover{box-shadow:0 0 28px rgba(255,30,30,.8)}
+.btn-outline{
+  border:1px solid #666;color:#fff;
+  transition:background .35s, border-color .35s, color .35s;
+}
+.btn-outline:hover{background:#fff;color:#050505;border-color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.help{margin-top:30px;font-size:.9rem;opacity:.7}
+.help a{color:#fff;text-underline-offset:4px}
+.help a:hover{color:var(--red)}
+
+@media (prefers-reduced-motion:reduce){
+  .code::before,.code::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <a href="/"><img class="logo" src="/logo.png" alt="KROM DIGITAL"></a>
+
+  <div class="code" data-text="404" aria-hidden="true">404</div>
+
+  <h1>No encontramos esta página</h1>
+  <p>El enlace puede estar mal escrito o la página ya no existe. Desde el inicio puedes llegar a todo lo demás.</p>
+
+  <div class="path" id="path" hidden>
+    Dirección buscada: <span id="pathText"></span>
+  </div>
+
+  <div class="actions">
+    <a class="btn-main" href="/">Ir al inicio</a>
+    <a class="btn-outline" href="/precios/">Ver servicios y precios</a>
+  </div>
+
+  <p class="help">¿Buscabas algo en específico? <a href="https://wa.me/523325310977?text=Hola%20KROM%20DIGITAL%2C%20no%20encontr%C3%A9%20una%20p%C3%A1gina%20en%20su%20sitio" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+</main>
+
+<script>
+// Muestra la dirección que la persona intentó abrir (textContent evita inyectar HTML)
+(function(){
+  var p = location.pathname;
+  if(p && p !== '/'){
+    document.getElementById('pathText').textContent = p;
+    document.getElementById('path').hidden = false;
+  }
+})();
+</script>
+
+</body>
+</html>
