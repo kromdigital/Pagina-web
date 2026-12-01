@@ -1465,7 +1465,10 @@ const MUSIC_URL = 'https://youtu.be/INwS8xzRw0E?si=-IHmy7LlWNlDvxbw';
   });
 })();
 
-lucide.createIcons();
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
+if (window.lucide) lucide.createIcons();
 </script>
 
 </body>
