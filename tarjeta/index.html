@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" data-v="oscura" data-view="3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krom Digital · Tarjeta digital</title>
+<meta name="description" content="Tarjeta de presentación digital de Krom Digital: llama, escribe por WhatsApp, guarda el contacto y conoce nuestros servicios.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="canonical" href="https://kromdigital.com.mx/tarjeta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krom Digital">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Krom Digital · Tarjeta digital">
+<meta property="og:description" content="Llámanos, escríbenos por WhatsApp o guarda nuestro contacto con un toque.">
+<meta property="og:url" content="https://kromdigital.com.mx/tarjeta/">
+<meta property="og:image" content="https://kromdigital.com.mx/tarjeta/og-tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kromdigital.com.mx/tarjeta/og-tarjeta.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var v=localStorage.getItem('krom-card-v');if(v)document.documentElement.dataset.v=v}catch(e){}</script>
+</head>
+<body>
+<header class="bar">
+  <span class="mark" aria-hidden="true"></span>
+  <div class="seg" role="group" aria-label="Vista de la tarjeta">
+    <button type="button" data-view="3d" aria-pressed="true">3D</button>
+    <button type="button" data-view="normal" aria-pressed="false">Normal</button>
+  </div>
+</header>
+
+<main>
+<section class="stage" id="stage">
+  <div class="bg" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="dots d1"></span><span class="dots d2"></span></div>
+  <div class="scene" id="scene">
+    <div class="shadow" id="shadow"></div>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Tarjeta de Krom Digital. Arrastra para girar o toca para voltear">
+      <div class="face front" data-tone="dark">
+        <span class="f-ring a"></span><span class="f-ring b"></span>
+        <img class="lg lg-l" src="logo-claro.png" alt=""><img class="lg lg-d" src="logo-oscuro.png" alt="">
+        <b class="f-name">KROM DIGITAL</b><i class="f-line"></i><span class="glare"></span>
+      </div>
+      <div class="face back" data-tone="light">
+        <span class="b-ring"></span>
+        <div class="b-head"><img class="lg lg-l" src="logo-claro.png" alt=""><img class="lg lg-d" src="logo-oscuro.png" alt=""><b>KROM DIGITAL</b></div>
+        <p class="b-eb">CONTACTO</p>
+        <p class="b-row big"><i data-i="ph"></i>33 2531 0977</p>
+        <p class="b-row"><i data-i="gl"></i>kromdigital.com.mx</p>
+        <p class="b-tag">Diseño web y marketing digital</p>
+        <i class="b-stripe"></i><span class="glare"></span>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="hint">Arrastra para girar · toca para voltear</p>
+  <div class="versions" role="radiogroup" aria-label="Versión de la tarjeta">
+    <button type="button" role="radio" data-v="oscura" aria-checked="true"><i class="sw s1"></i>Oscura</button>
+    <button type="button" role="radio" data-v="clara" aria-checked="false"><i class="sw s2"></i>Clara</button>
+    <button type="button" role="radio" data-v="roja" aria-checked="false"><i class="sw s3"></i>Roja</button>
+  </div>
+  <a class="cue" href="#contacto">Ver contacto <i data-i="dn"></i></a>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="cwrap">
+    <div class="profile fade">
+      <div class="avatar"><img class="lg lg-l" src="logo-claro.png" alt=""><img class="lg lg-d" src="logo-oscuro.png" alt=""></div>
+      <h1>KROM DIGITAL</h1>
+      <p class="role">Diseño web y marketing digital</p>
+      <p class="loc">Guadalajara, Jalisco · Servicio en todo el país</p>
+    </div>
+    <div class="actions fade">
+      <a class="act" id="a-call"><i data-i="ph"></i>Llamar</a>
+      <a class="act" id="a-wa" target="_blank" rel="noopener"><i data-i="wa"></i>WhatsApp</a>
+      <a class="act" id="a-mail"><i data-i="ml"></i>Correo</a>
+      <a class="act" id="a-web" target="_blank" rel="noopener"><i data-i="gl"></i>Sitio web</a>
+    </div>
+    <div class="mains fade">
+      <button type="button" class="btn primary" id="save"><i data-i="up"></i>Guardar contacto</button>
+      <button type="button" class="btn ghost" id="share"><i data-i="sh"></i>Compartir tarjeta</button>
+    </div>
+    <p class="sec fade">Conoce más</p>
+    <nav class="links fade" id="links"></nav>
+    <div class="qr fade" id="qrbox"><div id="qr"></div><p>Escanea para abrir esta tarjeta</p></div>
+    <p class="copy">© 2026 Krom Digital</p>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
