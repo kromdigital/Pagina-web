@@ -1,4 +1,21 @@
-User-agent: *
-Allow: /
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-Sitemap: https://kromdigital.com.mx/sitemap.xml
+  <url>
+    <loc>https://kromdigital.com.mx/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://kromdigital.com.mx/precios/</loc>
+  </url>
+
+  <url>
+    <loc>https://kromdigital.com.mx/krom-city/</loc>
+  </url>
+
+  <url>
+    <loc>https://kromdigital.com.mx/tarjeta/</loc>
+  </url>
+
+</urlset>
